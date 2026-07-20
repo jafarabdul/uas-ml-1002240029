@@ -1,0 +1,14 @@
+# Dependensi SERVING saja — image production tidak butuh matplotlib/pytest.
+#
+# PENTING (pelajaran production): versi scikit-learn/numpy/pandas di-PIN
+# PERSIS sama dengan lingkungan training. Model .joblib adalah pickle —
+# meng-unpickle dengan versi sklearn berbeda bisa gagal diam-diam atau
+# error saat predict (contoh nyata: sklearn 1.9 mengubah internal
+# SimpleImputer sehingga model dari 1.7 melempar AttributeError).
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+joblib>=1.3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
